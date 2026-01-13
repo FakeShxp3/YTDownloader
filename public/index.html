@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Video Downloader</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-mesh"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-brands fa-youtube"></i>
+                <h1>YT Downloader</h1>
+            </div>
+            <p>Paste a YouTube link to download high-quality videos instantly.</p>
+        </header>
+
+        <main>
+            <div class="glass-card input-section">
+                <div class="input-group">
+                    <i class="fa-solid fa-link input-icon"></i>
+                    <input type="text" id="urlInput" placeholder="Paste YouTube Link Here..." autocomplete="off">
+                    <button id="searchBtn" class="primary-btn">
+                        <span class="btn-text">Get Video</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </div>
+                <div id="errorMsg" class="error-message hidden"></div>
+            </div>
+
+            <div id="videoPreview" class="glass-card preview-section hidden">
+                <div class="thumbnail-container">
+                    <img id="thumbnail" src="" alt="Video Thumbnail">
+                    <div class="duration-badge" id="duration">00:00</div>
+                </div>
+                
+                <div class="video-info">
+                    <h2 id="videoTitle">Video Title</h2>
+                    
+                    <div class="download-controls">
+                        <div class="select-wrapper">
+                            <select id="qualitySelect">
+                                <!-- Options will be populated via JS -->
+                            </select>
+                            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                        </div>
+                        
+                        <button id="downloadBtn" class="action-btn">
+                            <i class="fa-solid fa-download"></i> Download Video
+                        </button>
+                    </div>
+
+                    <div id="progressSection" class="progress-section hidden">
+                        <div class="progress-info">
+                            <span id="progressStatus">Downloading...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="progressBar" class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Designed for simplicity & speed.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
